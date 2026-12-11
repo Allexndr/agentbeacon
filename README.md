@@ -4,6 +4,8 @@
 
 **Страница проекта:** https://allexndr.github.io/agentbeacon/
 
+**English page:** https://allexndr.github.io/agentbeacon/en/
+
 ![Меню AgentBeacon: чаты, которые ждут ответа, готовы или ещё работают](docs/img/menu.png)
 
 ## Что он умеет
