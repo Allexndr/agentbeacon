@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentBeacon — значок в строке меню для чатов Claude и Gemini</title>
+<meta name="description" content="Бесплатная утилита для macOS: значок в строке меню показывает, какой чат Claude или Gemini закончил задачу или ждёт вашего ответа.">
+<meta property="og:title" content="AgentBeacon">
+<meta property="og:description" content="Значок в строке меню Mac показывает, какой чат Claude или Gemini ждёт вас.">
+<meta property="og:image" content="https://allexndr.github.io/agentbeacon/img/menu.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23116b47'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="container nav">
+  <a class="wordmark" href="./" aria-label="AgentBeacon, на главную">
+    <span class="wordmark-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.3l2.6 2.6L11 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    AgentBeacon
+  </a>
+  <nav class="nav-links" aria-label="Основная навигация">
+    <a href="#install">Установка</a>
+    <a href="https://github.com/Allexndr/agentbeacon">GitHub</a>
+    <a class="btn btn--primary btn--small" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Скачать</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Агент закончил. Значок уже горит.</h1>
+        <p class="lead">Строка меню Mac подскажет, какой чат Claude или Gemini ждёт вас.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Скачать для macOS</a>
+          <a class="btn" href="https://github.com/Allexndr/agentbeacon">Исходники на GitHub</a>
+        </div>
+        <p class="hero-note">macOS 13 и новее, Apple Silicon и Intel. Бесплатно, лицензия MIT.</p>
+      </div>
+      <figure class="hero-shot" style="margin:0">
+        <div class="plastic tray">
+          <img class="bar-shot" src="img/bar-badge.png" width="630" height="66" alt="Значок AgentBeacon в строке меню: один чат ждёт ответа, два готовы">
+          <img class="menu-shot" src="img/menu.png" width="942" height="1020" alt="Открытое меню AgentBeacon: сегодня закрыто три задачи; ждёт ответа shop-site; готовы landing и mobile-app; работают api-gateway и analytics в Gemini">
+        </div>
+        <figcaption class="shot-caption">Настоящее меню приложения на демонстрационных чатах.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-title">Больше не нужно обходить окна</h2>
+      </div>
+      <div class="compare">
+        <div class="before">
+          <h3>Без него</h3>
+          <p>Вы запускаете три задачи и каждые пару минут проверяете, кто закончил, а кто давно ждёт ответа на вопрос.</p>
+        </div>
+        <div class="after">
+          <h3>С ним</h3>
+          <p>Вы работаете в другом окне. Когда чат освободится, в строке меню появится карточка с проектом и задачей.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="states-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="states-title">Три состояния в одном значке</h2>
+      </div>
+      <div class="bands">
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Ждёт ответа</h3>
+            <p>Агент задал вопрос и без вас не продолжит. Цифра показывает, сколько таких чатов.</p>
+          </div>
+          <img class="band-shot bar-shot" src="img/bar-waiting.png" width="630" height="66" loading="lazy" alt="Оранжевая плашка с цифрой 1 в строке меню">
+        </article>
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Готово</h3>
+            <p>На пять секунд значок становится карточкой и тихо звенит. Клик открывает этот самый чат.</p>
+          </div>
+          <img class="band-shot bar-shot" src="img/bar-done-card.png" width="630" height="66" loading="lazy" alt="Зелёная карточка в строке меню: проект landing, задача «Сверстать страницу тарифов»">
+        </article>
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Не открыто</h3>
+            <p>Пока вы не посмотрели результат, значок горит. Открыли чат, и отметка гаснет.</p>
+          </div>
+          <img class="band-shot bar-shot" src="img/bar-badge.png" width="630" height="66" loading="lazy" alt="Плашка в строке меню: один чат ждёт, два готовы и не открыты">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="needs-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="needs-title">Что ему нужно</h2>
+      </div>
+      <dl class="needs">
+        <div><dt>Система</dt><dd>macOS 13 Ventura или новее</dd></div>
+        <div><dt>Claude</dt><dd>Чаты Claude Code в приложении Claude для Mac</dd></div>
+        <div><dt>Gemini</dt><dd>Чаты в Antigravity</dd></div>
+        <div><dt>Доступы</dt><dd>Никаких: он только читает файлы в <code>~/.claude</code> и <code>~/.gemini</code></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">Вопросы</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <h3>Он что-то отправляет в сеть?</h3>
+          <p>Нет. В коде нет ни одного сетевого запроса и никаких хуков в агентах. Пока файлы не меняются, приложение спит.</p>
+        </div>
+        <div>
+          <h3>Будет дёргать, когда я и так в чате?</h3>
+          <p>Нет. Если Claude открыт на этом чате и вы за компьютером, событие сразу считается просмотренным.</p>
+        </div>
+        <div>
+          <h3>Почему macOS не даёт его открыть?</h3>
+          <p>Сборка подписана локально, без заверения Apple. Снимите карантин одной командой из блока ниже или соберите приложение сами.</p>
+        </div>
+        <div>
+          <h3>Где звук и автозапуск?</h3>
+          <p>В меню значка, пункт «Настройки». Там же срок хранения списка недавних.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="container install-grid">
+      <div class="install-copy">
+        <h2 id="install-title">Поставить за минуту</h2>
+        <ol class="steps">
+          <li>Скачайте архив и распакуйте.</li>
+          <li>Перенесите AgentBeacon в «Программы».</li>
+          <li>Снимите карантин и откройте.</li>
+        </ol>
+        <pre class="cmd" data-copy><code>xattr -dr com.apple.quarantine /Applications/AgentBeacon.app</code></pre>
+        <a class="btn btn--primary" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Скачать AgentBeacon.zip</a>
+        <p class="install-note">Или из исходников: <code>git clone</code> репозитория и <code>sh build.sh</code>.</p>
+      </div>
+      <div class="install-shot">
+        <div class="plastic tray">
+          <img class="bar-shot" src="img/bar-done-card.png" width="630" height="66" loading="lazy" alt="Карточка «готово» в строке меню">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="letter">
+      <p>AgentBeacon — небольшой проект с открытым кодом. Если что-то работает не так или хочется видеть ещё одного агента, напишите в issues.</p>
+      <p class="sign">Allexndr</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Allexndr/agentbeacon">Репозиторий</a>
+      <a href="https://github.com/Allexndr/agentbeacon/issues">Issues</a>
+      <a href="https://github.com/Allexndr/agentbeacon/blob/main/LICENSE">Лицензия MIT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('pre[data-copy]').forEach((pre) => {
+  if (!navigator.clipboard) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy';
+  button.textContent = 'Скопировать';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+      button.textContent = 'Скопировано';
+      button.dataset.done = '';
+    } catch {
+      button.textContent = 'Не вышло';
+    }
+    setTimeout(() => { button.textContent = 'Скопировать'; delete button.dataset.done; }, 2000);
+  });
+  pre.append(button);
+});
+</script>
+</body>
+</html>
