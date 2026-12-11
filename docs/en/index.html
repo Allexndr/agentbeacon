@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentBeacon — a menu bar badge for Claude and Gemini chats</title>
+<meta name="description" content="A free macOS utility: a menu bar badge that shows which Claude or Gemini chat has finished its task or is waiting for your answer.">
+<meta property="og:title" content="AgentBeacon">
+<meta property="og:description" content="Your Mac's menu bar shows which Claude or Gemini chat needs you.">
+<meta property="og:image" content="https://allexndr.github.io/agentbeacon/img/menu.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="ru" href="https://allexndr.github.io/agentbeacon/">
+<link rel="alternate" hreflang="en" href="https://allexndr.github.io/agentbeacon/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23116b47'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="container nav">
+  <a class="wordmark" href="./" aria-label="AgentBeacon, home">
+    <span class="wordmark-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7.3l2.6 2.6L11 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    AgentBeacon
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#install">Install</a>
+    <a href="https://github.com/Allexndr/agentbeacon">GitHub</a>
+    <a class="lang" href="../" hreflang="ru" lang="ru">Русский</a>
+    <a class="btn btn--primary btn--small" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">The agent is done. The badge is lit.</h1>
+        <p class="lead">Your Mac's menu bar shows which Claude or Gemini chat needs you.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Download for macOS</a>
+          <a class="btn" href="https://github.com/Allexndr/agentbeacon">Source on GitHub</a>
+        </div>
+        <p class="hero-note">macOS 13 or later, Apple Silicon and Intel. Free, MIT license.</p>
+      </div>
+      <figure class="hero-shot" style="margin:0">
+        <div class="plastic tray">
+          <img class="bar-shot" src="../img/bar-badge.png" width="630" height="66" alt="The AgentBeacon badge in the menu bar: one chat is waiting for an answer, two are done">
+          <img class="menu-shot" src="../img/menu.png" width="942" height="1020" alt="The open AgentBeacon menu, in Russian: three tasks closed today; shop-site is waiting for an answer; landing and mobile-app are done; api-gateway and analytics in Gemini are still running">
+        </div>
+        <figcaption class="shot-caption">The app's real menu on demo chats. The interface is in Russian for now.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="compare-title">Stop checking every window</h2>
+      </div>
+      <div class="compare">
+        <div class="before">
+          <h3>Without it</h3>
+          <p>You start three tasks, then check every couple of minutes who has finished and who has been stuck on a question.</p>
+        </div>
+        <div class="after">
+          <h3>With it</h3>
+          <p>You keep working in another window. When a chat frees up, a card with its project and task appears in the menu bar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="states-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="states-title">Three states in one badge</h2>
+      </div>
+      <div class="bands">
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Waiting for you</h3>
+            <p>The agent asked a question and won't go on without you. The number shows how many chats are waiting.</p>
+          </div>
+          <img class="band-shot bar-shot" src="../img/bar-waiting.png" width="630" height="66" loading="lazy" alt="An orange badge with the number 1 in the menu bar">
+        </article>
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Done</h3>
+            <p>For five seconds the badge turns into a card and chimes softly. A click opens that exact chat.</p>
+          </div>
+          <img class="band-shot bar-shot" src="../img/bar-done-card.png" width="630" height="66" loading="lazy" alt="A green card in the menu bar: project landing, task “build the pricing page”">
+        </article>
+        <article class="band plastic">
+          <div class="band-text">
+            <h3>Not opened yet</h3>
+            <p>Until you look at the result, the badge stays lit. Open the chat and the mark goes out.</p>
+          </div>
+          <img class="band-shot bar-shot" src="../img/bar-badge.png" width="630" height="66" loading="lazy" alt="A badge in the menu bar: one chat waiting, two done and not opened">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="needs-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="needs-title">What it needs</h2>
+      </div>
+      <dl class="needs">
+        <div><dt>System</dt><dd>macOS 13 Ventura or later</dd></div>
+        <div><dt>Claude</dt><dd>Claude Code chats in the Claude app for Mac</dd></div>
+        <div><dt>Gemini</dt><dd>Chats in Antigravity</dd></div>
+        <div><dt>Permissions</dt><dd>None: it only reads files in <code>~/.claude</code> and <code>~/.gemini</code></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <h3>Does it send anything over the network?</h3>
+          <p>No. The code makes no network requests and adds no hooks to the agents. While the files stay unchanged, the app sleeps.</p>
+        </div>
+        <div>
+          <h3>Will it ping me while I'm already in the chat?</h3>
+          <p>No. If Claude is showing that chat and you're at the computer, the event counts as seen right away.</p>
+        </div>
+        <div>
+          <h3>Why won't macOS let me open it?</h3>
+          <p>The build is signed locally and not notarized by Apple. Clear the quarantine with the command below, or build the app yourself.</p>
+        </div>
+        <div>
+          <h3>Where are sound and launch at login?</h3>
+          <p>In the badge's menu, under <span lang="ru">«Настройки»</span> (Settings). How long recent chats are kept is set there too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="container install-grid">
+      <div class="install-copy">
+        <h2 id="install-title">Install in a minute</h2>
+        <ol class="steps">
+          <li>Download the archive and unzip it.</li>
+          <li>Move AgentBeacon to Applications.</li>
+          <li>Clear the quarantine and open it.</li>
+        </ol>
+        <pre class="cmd" data-copy><code>xattr -dr com.apple.quarantine /Applications/AgentBeacon.app</code></pre>
+        <a class="btn btn--primary" href="https://github.com/Allexndr/agentbeacon/releases/latest/download/AgentBeacon.zip">Download AgentBeacon.zip</a>
+        <p class="install-note">Or from source: <code>git clone</code> the repository and run <code>sh build.sh</code>.</p>
+      </div>
+      <div class="install-shot">
+        <div class="plastic tray">
+          <img class="bar-shot" src="../img/bar-done-card.png" width="630" height="66" loading="lazy" alt="The “done” card in the menu bar">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="letter">
+      <p>AgentBeacon is a small open-source project. If something doesn't work right, or you'd like it to watch another agent, open an issue.</p>
+      <p class="sign">Allexndr</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Allexndr/agentbeacon">Repository</a>
+      <a href="https://github.com/Allexndr/agentbeacon/issues">Issues</a>
+      <a href="https://github.com/Allexndr/agentbeacon/blob/main/LICENSE">MIT license</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('pre[data-copy]').forEach((pre) => {
+  if (!navigator.clipboard) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy';
+  button.textContent = 'Copy';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+      button.textContent = 'Copied';
+      button.dataset.done = '';
+    } catch {
+      button.textContent = 'Failed';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; delete button.dataset.done; }, 2000);
+  });
+  pre.append(button);
+});
+</script>
+</body>
+</html>
